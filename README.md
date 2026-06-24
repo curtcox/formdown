@@ -21,6 +21,8 @@ valid (and harmless) on platforms that don't understand Formdown.
 - **[SPEC.md](SPEC.md)** — the Formdown specification (Core + optional Extensions).
 - **[examples/](examples/)** — conformance fixtures: `*.formdown` sources and their
   exact rendered `*.html`.
+- **[harness/](harness/)** — a language-agnostic conformance harness that checks any
+  renderer against the fixtures: `python3 harness/conformance.py -- <renderer-command>`.
 
 The normative Core is defined by the reference implementation
 [`formdown_renderer.py`](https://github.com/curtcox/Viewer/blob/dev/formdown_renderer.py).
