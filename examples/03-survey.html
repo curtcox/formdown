@@ -1,0 +1,40 @@
+<div class="formdown-document">
+<form action="/survey" class="formdown-form" method="post">
+<h2 class="formdown-heading formdown-heading--form">Developer survey</h2>
+<div class="formdown-field">
+<label class="formdown-label" for="experience">Years of experience</label>
+<select class="formdown-input formdown-input--select" id="experience" name="experience">
+<option value="0-1">0-1</option>
+<option value="2-5">2-5</option>
+<option value="6-10">6 to 10</option>
+<option value="11+">11 or more</option>
+</select>
+</div>
+<fieldset class="formdown-field formdown-field--choices">
+<legend class="formdown-label">Languages you use</legend>
+<div class="formdown-options formdown-options--vertical">
+<label class="formdown-option" for="languages-1"><input checked class="formdown-input formdown-input--checkbox" id="languages-1" name="languages" type="checkbox" value="Python"><span class="formdown-option-label">Python</span></label>
+<label class="formdown-option" for="languages-2"><input class="formdown-input formdown-input--checkbox" id="languages-2" name="languages" type="checkbox" value="JavaScript"><span class="formdown-option-label">JS</span></label>
+<label class="formdown-option" for="languages-3"><input checked class="formdown-input formdown-input--checkbox" id="languages-3" name="languages" type="checkbox" value="Rust"><span class="formdown-option-label">Rust</span></label>
+<label class="formdown-option" for="languages-4"><input class="formdown-input formdown-input--checkbox" id="languages-4" name="languages" type="checkbox" value="Go"><span class="formdown-option-label">Go</span></label>
+</div>
+</fieldset>
+<fieldset class="formdown-field formdown-field--choices">
+<legend class="formdown-label">Primary editor</legend>
+<div class="formdown-options">
+<label class="formdown-option" for="editor-1"><input class="formdown-input formdown-input--radio" id="editor-1" name="editor" type="radio" value="vim"><span class="formdown-option-label">vim</span></label>
+<label class="formdown-option" for="editor-2"><input class="formdown-input formdown-input--radio" id="editor-2" name="editor" type="radio" value="emacs"><span class="formdown-option-label">emacs</span></label>
+<label class="formdown-option" for="editor-3"><input class="formdown-input formdown-input--radio" id="editor-3" name="editor" type="radio" value="vscode"><span class="formdown-option-label">VS Code</span></label>
+</div>
+<div class="formdown-help">Pick one.</div>
+</fieldset>
+<fieldset class="formdown-field formdown-field--choices">
+<legend class="formdown-label">Newsletter</legend>
+<div class="formdown-options">
+<label class="formdown-option" for="subscribe-1"><input class="formdown-input formdown-input--checkbox" id="subscribe-1" name="subscribe" type="checkbox" value="yes"><span class="formdown-option-label">Subscribe me</span></label>
+</div>
+</fieldset>
+<button class="formdown-button formdown-button--submit" name="send" type="submit">Submit</button>
+<button class="formdown-button formdown-button--reset" name="clear" type="reset">Clear</button>
+</form>
+</div>

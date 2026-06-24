@@ -1,0 +1,9 @@
+@form[action=/survey method=post]
+## Developer survey
+
+@experience(Years of experience): [select options="0-1,2-5,6-10|6 to 10,11+|11 or more"]
+@languages(Languages you use): [checkbox options="Python,JavaScript|JS,Rust,Go" value="Python,Rust" layout=vertical]
+@editor(Primary editor): [radio options="vim,emacs,vscode=VS Code" help="Pick one."]
+@subscribe(Newsletter): [checkbox options="yes|Subscribe me"]
+@send(Submit): [submit]
+@clear(Clear): [reset]

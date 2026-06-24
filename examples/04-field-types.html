@@ -1,0 +1,29 @@
+<div class="formdown-document">
+<form action="/profile" class="formdown-form" enctype="multipart/form-data" method="post">
+<div class="formdown-field">
+<label class="formdown-label" for="avatar">Avatar</label>
+<input accept="image/*" class="formdown-input formdown-input--file" id="avatar" name="avatar" type="file">
+</div>
+<div class="formdown-field">
+<label class="formdown-label" for="homepage">Homepage</label>
+<input class="formdown-input formdown-input--url" id="homepage" name="homepage" placeholder="https://" type="url">
+</div>
+<div class="formdown-field">
+<label class="formdown-label" for="age">Age</label>
+<input class="formdown-input formdown-input--number" id="age" max="120" min="18" name="age" type="number">
+</div>
+<div class="formdown-field">
+<label class="formdown-label" for="favorite">Favorite color</label>
+<input class="formdown-input formdown-input--color" id="favorite" name="favorite" type="color" value="#3366ff">
+</div>
+<div class="formdown-field">
+<label class="formdown-label" for="volume">Volume</label>
+<input class="formdown-input formdown-input--range" id="volume" max="11" min="0" name="volume" type="range" value="7">
+</div>
+<div class="formdown-field">
+<label class="formdown-label" for="token">API token</label>
+<input class="formdown-input formdown-input--text" id="token" name="token" readonly type="text" value="abc123">
+</div>
+<button class="formdown-button formdown-button--submit" name="save" type="submit">Save profile</button>
+</form>
+</div>

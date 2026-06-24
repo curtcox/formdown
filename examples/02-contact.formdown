@@ -1,0 +1,9 @@
+# Contact us
+
+Fill out the form and we'll get back to you.
+
+@form[action=/contact method=post]
+@name(Your name): [text required placeholder="Jane Doe"]
+@email(Email): [email required]
+@message(Message): [textarea rows=5 help="Tell us what's on your mind."]
+@send(Send message): [submit]
