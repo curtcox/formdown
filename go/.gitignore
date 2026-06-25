@@ -1,0 +1,2 @@
+# Build artifact produced by `go build -o formdown-cli ./cmd/formdown`
+/formdown-cli

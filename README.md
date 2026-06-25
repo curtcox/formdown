@@ -23,6 +23,10 @@ valid (and harmless) on platforms that don't understand Formdown.
   exact rendered `*.html`.
 - **[harness/](harness/)** — a language-agnostic conformance harness that checks any
   renderer against the fixtures: `python3 harness/conformance.py -- <renderer-command>`.
+- **Implementations** — conforming **Core** renderers that reproduce the fixtures
+  byte-for-byte:
+  - **[python/](python/)** — `render_formdown_html(source) -> str`.
+  - **[go/](go/)** — `formdown.RenderHTML(source string) string`.
 
 The normative Core is defined by the reference implementation
 [`formdown_renderer.py`](https://github.com/curtcox/Viewer/blob/dev/formdown_renderer.py).
