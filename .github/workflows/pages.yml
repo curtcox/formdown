@@ -1,0 +1,62 @@
+name: Pages
+
+# Build the documentation site — the rendered spec plus the live implementation
+# evaluation (conformance) results — and publish it to GitHub Pages.
+#
+# Requires the repository's Pages source to be set to "GitHub Actions"
+# (Settings → Pages → Build and deployment → Source).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one in-flight Pages deploy at a time; let it finish rather than cancel.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "stable"
+
+      - name: Install site dependencies
+        run: pip install markdown
+
+      - name: Build Go renderer
+        working-directory: go
+        run: go build -o "$RUNNER_TEMP/formdown-go" ./cmd/formdown
+
+      - name: Build site (runs conformance evaluation)
+        env:
+          FORMDOWN_GO_BIN: ${{ runner.temp }}/formdown-go
+        run: python3 site/build_site.py --out _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

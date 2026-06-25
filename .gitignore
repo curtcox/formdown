@@ -1,0 +1,9 @@
+# Generated Pages site
+/_site/
+
+# Python
+__pycache__/
+*.pyc
+
+# Go build output
+/go/formdown-go
